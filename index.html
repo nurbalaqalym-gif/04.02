@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Markdown Editor</title>
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background: #2b2d31;
+  color: #ddd;
+  height: 100vh;
+}
+
+.topnav {
+  height: 55px;
+  background: #282a30;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+}
+
+.logo {
+  letter-spacing: 1px;
+}
+
+.center {
+  flex: 1;
+  text-align: center;
+}
+
+.doc-title {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.doc-file {
+  font-size: 14px;
+}
+
+.save-btn {
+  background: #ff6a3d;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.main {
+  display: flex;
+  height: calc(100vh - 55px);
+}
+
+.panel {
+  width: 50%;
+  border-right: 1px solid #3a3c42;
+  display: flex;
+  flex-direction: column;
+
+}
+
+.panel:last-child {
+  border-right: none;
+}
+
+.panel-title {
+  padding: 10px 15px;
+  font-size: 12px;
+  background: #24262b;
+  letter-spacing: 1px;
+}
+
+.editor {
+  flex: 1;
+  background: #1e1f23;
+  border: none;
+  padding: 15px;
+  color: #bbb;
+  resize: none;
+  outline: none;
+  font-family: monospace;
+}
+
+.preview {
+  flex: 1;
+  background: #1c1d21;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.preview h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.preview h2 {
+  font-size: 22px;
+  margin: 20px 0 10px;
+  color: white;
+}
+
+.preview h3 {
+  margin-top: 20px;
+  color: white;
+}
+
+.preview p, li {
+  color: #cfcfcf;
+  line-height: 1.6;
+}
+
+blockquote {
+  margin-top: 20px;
+  padding: 15px;
+  background: #26272c;
+  border-left: 4px solid #ff6a3d;
+  color: #ddd;
+  font-family: serif;
+  font-weight: 700;
+}
+ol, ul{
+    margin-left: 30px;
+}
+.center {
+  flex: 1;
+  display: flex;         
+  flex-direction: column; 
+  justify-content: flex-start; 
+  align-items: flex-start; 
+  margin-left: 10px;
+  padding-left: 10px;  
+  border-left: 1px solid rgb(107, 102, 102);
+}
+
+.doc-title {
+  font-size: 12px;
+  opacity: 0.6;
+  margin-bottom: 2px;  
+}
+
+.doc-file {
+  font-size: 14px;
+}
+p{
+    font-size: 13px;
+    line-height: 5px;
+}
+</style>
+<body>
+
+<header class="topnav">
+  <div class="left">
+    <div class="menu">☰</div>
+    <span class="logo">MARKDOWN</span>
+  </div>
+
+  <div class="center">
+    <div class="doc-title">Document Name</div>
+    <div class="doc-file">welcome.md</div>
+  </div>
+
+  <img src="Снимок экрана 2026-02-04 в 09.29.11.png"
+         alt="Delete"
+         style=" height:24px; cursor:pointer;">
+
+  <div style="display: flex; align-items: center; gap: 8px;">
+    <button class="save-btn">Save Changes</button>
+   
+    
+  </div>
+</header>
+
+
+<div class="main">
+  <div class="panel">
+    <div class="panel-title">MARKDOWN</div>
+    <textarea class="editor">
+# Welcome to Markdown
+
+Markdown is a lightweight markup language that you can use to add formatting elements to plaintext text documents.
+
+## How to use this?
+
+1. Write markdown in the markdown editor window
+2. See the rendered markdown in the preview window
+
+### Features
+- Create headings, paragraphs, links, blockquotes, inline-code, code blocks, and lists
+- Name and save the document to access again later
+- Choose between Light or Dark mode depending on your preference
+
+> This is an example of a blockquote. If you would like to learn more about markdown syntax, you can visit this [markdown cheatsheet] (https: // www.markdownguide.org/cheat-sheet/).
+
+
+#### Headings
+
+
+To create a heading, add the hash sign (#) before the heading. The number of number signs you use should correspond to the heading level. You'll see in this guide that we've used all six heading levels (not necessarily in the correct way you should use headings!) to illustrate how they should look.
+
+
+##### Lists
+
+
+You can see examples of ordered and unordered lists above.
+
+
+###### Code Blocks
+
+This markdown editor allows for inline-code snippets, like this: <p>I'm inline</ p>. It also allows for larger code blocks like this:
+
+```
+<main>
+</main>
+<h1>This is a larger code block</h1>
+
+```
+    </textarea>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">PREVIEW</div>
+    <div class="preview">
+      <h1>Welcome to Markdown</h1>
+      <p>Markdown is a lightweight markup language that you can use to add formatting elements to plaintext text documents.</p>
+
+      <h2 style="font-family: g;">How to use this?</h2>
+      <ol>
+        <li>Write markdown in the markdown editor window</li>
+        <li>See the rendered markdown in the preview window</li>
+      </ol>
+
+      <h3>Features</h3>
+      <ul   style="margin-top: 10px;">
+        <li>Create headings, paragraphs, links</li>
+        <li>Inline-code, code blocks, lists</li>
+      </ul>
+
+      <blockquote>
+        This is an example of a blockquote. If you would like to learn more about markdown syntax, you can visit this <span style="text-decoration: underline;">markdown cheatsheet</span>
+      </blockquote>
+      <h3>Headings</h3>
+      <p   style="margin-top: 10px;">To create a heading, add the hash sign #) before the heading. The number of number signs you use should correspond to the heading level. You'll see in this guide that we've used all six heading levels (not necessarily in the correct way you should use headings!) to illustrate how they should look.</p>
+      <h4 style="color: white; margin-top: 10px;">Lists</h4>
+      <p  style="margin-top: 10px;">You can see examples of ordered and unordered lists above.</p>
+
+      <h5 style="color: #ff6a3d; margin-top: 10px;">Code Blocks</h5>
+      <p style="margin-top: 10px;">This markdown editor allows for inline-code snippets, like this:  &lt;p&gt; I'm inline. &lt;/p&gt; It also allows for larger code blocks like this:</p>
+      <blockquote>
+        &lt;main&gt;<br>
+        &lt;h1&gt;This is a larger code block&lt;/h1&gt;<br>
+        &lt;/main&gt;
+      </blockquote>
+    </div>
+
+    
+
+  </div>
+</div>
+
+</body>
+</html>
